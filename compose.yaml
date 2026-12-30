@@ -54,7 +54,7 @@ services:
       context: .
       dockerfile_inline: |
         # Keep one reproducible CLI release while allowing Docker to select the host architecture.
-        FROM gcr.io/google.com/cloudsdktool/google-cloud-cli:573.0.0-stable@sha256:f5fae73a6f1c60b58a1150ff76771a43620891d4dd74abc527c8eca0d544b385
+        FROM gcr.io/google.com/cloudsdktool/google-cloud-cli:596.0.2-stable@sha256:b4da8a04eb8ea922f0451c971b906e3a893b26a9517e4a00b6a146c7cad41cd1
         WORKDIR /uploads
         RUN apt-get update && apt-get install -y \
                 openssh-server=1:10.0p1-7+deb13u4 \
