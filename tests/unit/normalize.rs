@@ -291,7 +291,16 @@ fn rejects_normalized_targets_before_remote_moves() {
     };
     let ssh_directory = tempdir().unwrap();
     let ssh_path = ssh_directory.path().join("ssh");
-    fs::write(&ssh_path, "#!/bin/sh\nexit 0\n").unwrap();
+    // Drain the project script before exiting so the writer cannot race a closed pipe.
+    fs::write(
+        &ssh_path,
+        r#"#!/bin/sh
+case "$*" in
+    *"sh -s -- "*) cat >/dev/null ;;
+esac
+"#,
+    )
+    .unwrap();
     use std::os::unix::fs::PermissionsExt;
     let mut permissions = fs::metadata(&ssh_path).unwrap().permissions();
     permissions.set_mode(0o755);
